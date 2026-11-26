@@ -1,0 +1,9 @@
+# Build JupyterLite
+dist/
+_output/
+.jupyterlite.doit.db
+
+# Divers
+.ipynb_checkpoints/
+__pycache__/
+.DS_Store
