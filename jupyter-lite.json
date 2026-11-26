@@ -4,7 +4,7 @@
     "litePluginSettings": {
       "@jupyterlite/pyodide-kernel-extension:kernel": {
         "loadPyodideOptions": {
-          "packages": ["numpy", "pandas", "matplotlib", "seaborn", "biopython"]
+          "packages": ["numpy", "pandas", "matplotlib", "biopython"]
         }
       }
     }

@@ -3,7 +3,7 @@
 Dépôt : [`drbecavin/Exam-L3SV-Bioinfo`](https://github.com/drbecavin/Exam-L3SV-Bioinfo)
 
 Site JupyterLite : Python s'exécute dans le navigateur, sans serveur.
-Bibliothèques préchargées : numpy, pandas, matplotlib, seaborn, biopython.
+Bibliothèques : numpy, pandas, matplotlib et biopython (préchargées), seaborn (embarqué dans le site, installé par `%pip install seaborn`, sans accès à PyPI).
 
 **Adresse une fois publié :** `https://drbecavin.github.io/Exam-L3SV-Bioinfo/lab/index.html`
 
@@ -12,6 +12,7 @@ Bibliothèques préchargées : numpy, pandas, matplotlib, seaborn, biopython.
 ```
 content/                      → énoncé et données, visibles par les étudiant·e·s
 jupyter-lite.json             → préchargement des bibliothèques
+jupyter_lite_config.json      → seaborn embarqué dans le site (absent de Pyodide)
 requirements.txt              → dépendances du build
 .github/workflows/deploy.yml  → build et déploiement automatiques sur GitHub Pages
 ```
