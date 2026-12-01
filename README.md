@@ -10,7 +10,9 @@ Bibliothèques : numpy, pandas, matplotlib et biopython (préchargées), seaborn
 ## Contenu
 
 ```
-content/                      → énoncé et données, visibles par les étudiant·e·s
+content/entrainement/         → sujet d'entraînement (public)
+examen_cache/                 → sujet d'examen, non versionné jusqu'au jour J
+publier_examen.sh / retirer_examen.sh
 jupyter-lite.json             → préchargement des bibliothèques
 jupyter_lite_config.json      → seaborn embarqué dans le site (absent de Pyodide)
 requirements.txt              → dépendances du build
@@ -32,9 +34,22 @@ requirements.txt              → dépendances du build
    ```
 3. Sur GitHub : **Settings → Pages → Build and deployment → Source : GitHub Actions**. Relancez ensuite le workflow si besoin (onglet *Actions → Run workflow*). Le build prend environ 2 minutes.
 
+## Entraînement et examen
+
+| Version | Où | Visible sur le site |
+|---|---|---|
+| **Entraînement** | `content/entrainement/` | Oui, dès le `push` |
+| **Examen** | `examen_cache/` | Non : dossier ignoré par Git, jamais poussé |
+
+- **Avant l'examen** : préparez le sujet dans `examen_cache/` (notebook + données). Il ne quitte pas votre ordinateur (hormis la synchro Nextcloud).
+- **Le jour de l'examen**, juste avant l'épreuve : `./publier_examen.sh`. Le script copie `examen_cache/` vers `content/examen/`, puis fait le commit et le push. Le site est à jour en environ 2 minutes.
+- **Après l'examen** : `./retirer_examen.sh` retire le sujet du site. Il reste toutefois dans l'historique Git.
+
+⚠️ Le sujet d'entraînement est public : il doit être **différent** du sujet d'examen.
+
 ## Le jour de l'examen
 
-- Publiez l'énoncé au dernier moment : préparez sur une branche `preparation` et fusionnez dans `main` juste avant l'épreuve.
+- Publiez le sujet au dernier moment avec `./publier_examen.sh` (voir ci-dessus).
 - Testez sur un poste de la salle, sans navigation privée. Python et les bibliothèques sont téléchargés depuis le CDN jsDelivr : le réseau de la salle doit y donner accès.
 - Chaque étudiant·e a sa propre copie, enregistrée dans son navigateur. Rien ne vous revient automatiquement : en fin d'épreuve, *File → Download* puis dépôt du fichier `.ipynb` sur Moodle.
 - Si vous corrigez l'énoncé pendant l'épreuve, les copies déjà enregistrées ne seront pas mises à jour : annoncez la correction à l'oral.

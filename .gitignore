@@ -7,3 +7,6 @@ _output/
 .ipynb_checkpoints/
 __pycache__/
 .DS_Store
+
+# Examen caché : jamais versionné avant le jour J (voir publier_examen.sh)
+examen_cache/
