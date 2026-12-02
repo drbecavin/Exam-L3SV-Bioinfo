@@ -24,6 +24,22 @@ jobs:
           python-version: "3.11"
       - name: Install dependencies
         run: python -m pip install -r requirements.txt
+      - name: Use the JupyterLite (Pyodide) kernel in every notebook
+        run: |
+          python - <<'PY'
+          import json, pathlib
+          for p in pathlib.Path("content").rglob("*.ipynb"):
+              try:
+                  nb = json.loads(p.read_text(encoding="utf-8"))
+              except Exception as e:
+                  print("skipped (unreadable):", p, e)
+                  continue
+              ks = nb.setdefault("metadata", {}).get("kernelspec") or {}
+              if ks.get("name") != "python":
+                  nb["metadata"]["kernelspec"] = {"name": "python", "display_name": "Python (Pyodide)", "language": "python"}
+                  p.write_text(json.dumps(nb, ensure_ascii=False, indent=1), encoding="utf-8")
+                  print("kernel set to Pyodide:", p)
+          PY
       - name: Build the JupyterLite site
         run: jupyter lite build --contents content --output-dir dist
       - name: Upload artifact
