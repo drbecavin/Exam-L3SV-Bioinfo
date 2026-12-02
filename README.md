@@ -10,7 +10,7 @@ Bibliothèques : numpy, pandas, matplotlib et biopython (préchargées), seaborn
 ## Contenu
 
 ```
-content/entrainement/         → sujet d'entraînement (public)
+content/past_exam/            → annales (publiques)
 examen_cache/                 → sujet d'examen, non versionné jusqu'au jour J
 publier_examen.sh / retirer_examen.sh
 jupyter-lite.json             → préchargement des bibliothèques
@@ -34,18 +34,18 @@ requirements.txt              → dépendances du build
    ```
 3. Sur GitHub : **Settings → Pages → Build and deployment → Source : GitHub Actions**. Relancez ensuite le workflow si besoin (onglet *Actions → Run workflow*). Le build prend environ 2 minutes.
 
-## Entraînement et examen
+## Annales et examen
 
 | Version | Où | Visible sur le site |
 |---|---|---|
-| **Entraînement** | `content/entrainement/` | Oui, dès le `push` |
+| **Annales** | `content/past_exam/` | Oui, dès le `push` |
 | **Examen** | `examen_cache/` | Non : dossier ignoré par Git, jamais poussé |
 
 - **Avant l'examen** : préparez le sujet dans `examen_cache/` (notebook + données). Il ne quitte pas votre ordinateur (hormis la synchro Nextcloud).
 - **Le jour de l'examen**, juste avant l'épreuve : `./publier_examen.sh`. Le script copie `examen_cache/` vers `content/examen/`, puis fait le commit et le push. Le site est à jour en environ 2 minutes.
 - **Après l'examen** : `./retirer_examen.sh` retire le sujet du site. Il reste toutefois dans l'historique Git.
 
-⚠️ Le sujet d'entraînement est public : il doit être **différent** du sujet d'examen.
+⚠️ Les annales sont publiques : elles doivent être **différentes** du sujet d'examen.
 
 ## Le jour de l'examen
 
