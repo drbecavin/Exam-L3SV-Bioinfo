@@ -9,7 +9,8 @@
             "pandas",
             "matplotlib",
             "biopython",
-            "../../../../pypi/seaborn-0.13.2-py3-none-any.whl"
+            "../../../../pypi/seaborn-0.13.2-py3-none-any.whl",
+            "../../../../pypi/linux_shell-0.1.0-py3-none-any.whl"
           ]
         }
       }
